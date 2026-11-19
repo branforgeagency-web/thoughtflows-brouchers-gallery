@@ -177,9 +177,27 @@
       border: none;
       box-shadow: none;
     }
+
+    /* ---- Intro video splash ---- */
+    #introOverlay{position:fixed;inset:0;z-index:9999;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .9s ease}
+    #introOverlay.intro-hide{opacity:0;pointer-events:none}
+    #introOverlay .intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25);filter:blur(42px) brightness(.72);opacity:.9}
+    #introOverlay .intro-video{position:relative;max-width:88vw;max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:30px;transition:opacity .9s ease;
+      -webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);
+      -webkit-mask-composite:source-in;
+      mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);
+      mask-composite:intersect}
+    #introOverlay.intro-fading .intro-video{opacity:0}
   </style>
 </head>
 <body class="w-full h-full flex flex-col font-sans antialiased landing-bg-surface select-none relative">
+
+  <!-- Intro video splash (plays once on load; reveals the site when it ends) -->
+  <div id="introOverlay">
+    <video id="introVideo" class="intro-video" muted playsinline autoplay preload="auto">
+      <source src="public/intro.mp4" type="video/mp4" />
+    </video>
+  </div>
 
   <!-- Atmospheric background glowing orbs -->
   <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[680px] h-[380px] sm:h-[680px] bg-teal-400/15 rounded-full blur-[110px] sm:blur-[160px] pointer-events-none -z-10"></div>
@@ -841,6 +859,47 @@
         renderDOM();
       });
     });
+  </script>
+  <script>
+    (function () {
+      var ov = document.getElementById("introOverlay");
+      var v = document.getElementById("introVideo");
+      if (!ov || !v) { return; }
+      var RATE = 0.65;
+      document.documentElement.style.overflow = "hidden";
+      function applyRate() { try { v.playbackRate = RATE; } catch (e) {} }
+      var closed = false;
+      function endIntro() {
+        if (closed) return; closed = true;
+        // Fade the video AND the whole layer together, revealing the site behind it.
+        ov.classList.add("intro-fading");
+        ov.classList.add("intro-hide");
+        document.documentElement.style.overflow = "";
+        setTimeout(function () {
+          try { v.pause(); } catch (e) {}
+          if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+        }, 1000);
+      }
+      // Begin the dissolve ~1s (media time, so unaffected by 0.8x) before the clip ends.
+      v.addEventListener("timeupdate", function () {
+        if (isFinite(v.duration) && v.duration > 0 && (v.duration - v.currentTime) <= 1.0) endIntro();
+      });
+      v.addEventListener("ended", endIntro);
+      v.addEventListener("error", endIntro);
+      // Play at 0.8x; muted autoplay (allowed without a gesture). Keep trying on a transient reject.
+      v.addEventListener("loadedmetadata", applyRate);
+      v.addEventListener("playing", function () { started = true; applyRate(); });
+      applyRate();
+      var pr = v.play && v.play();
+      if (pr && pr.catch) { pr.catch(function () { setTimeout(function () { var p2 = v.play && v.play(); if (p2 && p2.catch) p2.catch(function () {}); applyRate(); }, 300); }); }
+      // Absolute cap (accounts for 0.8x slowdown) in case 'ended' never fires.
+      v.addEventListener("loadedmetadata", function () {
+        if (isFinite(v.duration) && v.duration > 0) setTimeout(endIntro, (v.duration / RATE + 2.5) * 1000);
+      });
+      // Safety: if the video never starts (autoplay blocked / fails), reveal the site.
+      var started = false;
+      setTimeout(function () { if (!started && (!v.currentTime || v.currentTime === 0)) endIntro(); }, 8000);
+    })();
   </script>
 </body>
 </html>

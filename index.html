@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" style="height: 100%; background-color: #F8FAFC; overflow: hidden;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ThoughtFlows Medical Coding Academy - 14 Campuses</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230B1F3A'/><path d='M8 16h6l3-7 4 14 3-7h4' stroke='%2300A896' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+
+  <!-- Typography: Plus Jakarta Sans, JetBrains Mono, Playfair Display for Branch Titles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0B1F3A',
+              navyDeep: '#06162B',
+              teal: '#008577',
+              tealAccent: '#00A896',
+              tealLight: '#E6F7F5',
+              azure: '#0284C7',
+              slate: '#475569',
+              bgLight: '#F8FAFC',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background-color: #F8FAFC;
+      color: #0B1F3A;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    /* Light theme architectural surface with subtle clinical dot grid and soft ambient glow */
+    .landing-bg-surface {
+      background-color: #F8FAFC;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(0, 168, 150, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(2, 132, 199, 0.06) 0%, transparent 45%),
+        radial-gradient(rgba(148, 163, 184, 0.25) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      background-position: 0 0, 0 0, 0 0;
+    }
+
+    /* Enforce strict absolute centering for stacked cards */
+    .card-element {
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      cursor: pointer;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+    }
+
+    /* Key Circular Head on Left (Double Ring from sketch) */
+    .key-head {
+      border-radius: 50%;
+      transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 0.25s ease, 
+                  border-color 0.25s ease;
+    }
+
+    .key-head-active {
+      background-color: #F0FAF8;
+      border: 3.5px solid #FFFFFF;
+      outline: 2.5px solid #008577;
+      box-shadow: 
+        0 14px 30px -4px rgba(0, 133, 119, 0.35),
+        0 4px 10px rgba(0, 0, 0, 0.06);
+      transform: scale(1.03);
+    }
+
+    .key-head-inactive {
+      background-color: #FFFFFF;
+      border: 3px solid #FFFFFF;
+      outline: 1.5px solid #E2E8F0;
+      box-shadow: 
+        0 8px 20px -4px rgba(11, 31, 58, 0.1),
+        0 2px 6px rgba(0, 0, 0, 0.04);
+      transform: scale(1);
+    }
+
+    /* Inner Ring for the Image (Double Ring in sketch) */
+    .key-inner-ring {
+      border-radius: 50%;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .key-inner-ring-active {
+      border: 2px solid #008577;
+    }
+
+    .key-inner-ring-inactive {
+      border: 1.5px solid #E2E8F0;
+    }
+
+    /* Key Stem / Blade (Rectangle on Right with Name & Location) */
+    .key-blade {
+      transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                  background 0.25s ease, 
+                  border-color 0.25s ease;
+    }
+
+    .key-blade-active {
+      background: linear-gradient(90deg, #F0FAF8 0%, #FFFFFF 100%) !important;
+      border: 1.5px solid rgba(0, 133, 119, 0.45) !important;
+      border-left: none !important;
+      box-shadow: 
+        0 14px 30px -6px rgba(0, 133, 119, 0.22),
+        0 4px 12px -2px rgba(11, 31, 58, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .key-blade-inactive {
+      background: #FFFFFF !important;
+      border: 1.5px solid #E2E8F0 !important;
+      border-left: none !important;
+      box-shadow: 
+        0 8px 20px -4px rgba(11, 31, 58, 0.07),
+        0 2px 6px -1px rgba(11, 31, 58, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .card-element:hover .key-head-inactive {
+      outline-color: #CBD5E1;
+      box-shadow: 0 12px 26px -4px rgba(11, 31, 58, 0.14);
+    }
+
+    .card-element:hover .key-blade-inactive {
+      border-color: #CBD5E1;
+      box-shadow: 0 10px 22px -4px rgba(11, 31, 58, 0.09);
+    }
+
+    /* Header frosted gradient scrim with bottom-to-top fade and rich backdrop blur */
+    .header-gradient-scrim {
+      background: #ffffff;
+    }
+
+    /* Dedicated high-clarity frosted text backing */
+    .text-frosted-backing {
+      background: #ffffff;
+      border: none;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body class="w-full h-full flex flex-col font-sans antialiased landing-bg-surface select-none relative">
+
+  <!-- Atmospheric background glowing orbs -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[680px] h-[380px] sm:h-[680px] bg-teal-400/15 rounded-full blur-[110px] sm:blur-[160px] pointer-events-none -z-10"></div>
+  <div class="absolute bottom-10 right-10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-sky-400/12 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+  <div class="absolute top-10 left-10 w-[260px] sm:w-[420px] h-[260px] sm:h-[420px] bg-indigo-300/15 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+
+  <!-- ========================================================================= -->
+  <!-- MINIMALIST STICKY NAVBAR (LIGHT THEME)                                    -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 shrink-0 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo on Left -->
+      <a href="index.html" class="flex items-center group focus:outline-none">
+        <img src="thoughtflows-logo.png" alt="ThoughtFlows - No:1 Medical Coding Academy" class="h-7 sm:h-8 md:h-9 w-auto object-contain transition-transform group-hover:scale-102" />
+      </a>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN FULL-SCREEN INTERACTIVE 3D STACK SECTION (KEY SHAPE CARDS)           -->
+  <!-- ========================================================================= -->
+  <main id="screenContainer" class="flex-1 flex flex-col items-center justify-between sm:justify-center relative overflow-hidden px-2 sm:px-4 py-2 sm:py-3 w-full cursor-grab active:cursor-grabbing touch-none select-none">
+    
+    <!-- Ambient Radial Glow behind stack -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[620px] h-[340px] sm:h-[620px] bg-teal-200/35 rounded-full blur-[100px] sm:blur-[160px] pointer-events-none"></div>
+
+    <!-- Top Section Header -->
+    <div class="w-full pt-3 sm:pt-4 pb-5 sm:pb-7 px-3 sm:px-4 z-[120] pointer-events-auto flex flex-col items-center text-center shrink-0 -mb-4 sm:-mb-6" style="background:#ffffff; position:relative;">
+      <div class="max-w-xl mx-auto flex flex-col items-center px-4 sm:px-6 py-2.5 sm:py-3.5">
+        <h1 class="text-lg sm:text-2xl md:text-3xl font-extrabold text-[#0B2538] tracking-tight leading-tight">
+          Choose a Branch to Explore Campus Tours &amp; Photos
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 font-normal mt-1 max-w-md mx-auto">
+          Select any campus below to view simulation labs, walkthrough videos, and transit directions.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stack Cards Canvas -->
+    <div id="stackCanvas" class="relative w-full flex items-center justify-center select-none" style="height: 480px; max-width: 640px;">
+      <!-- 14 Branches injected dynamically by JS -->
+    </div>
+
+    <!-- Indicator Dots & Navigation Hint -->
+    <div class="flex flex-col items-center gap-2 mt-2 sm:mt-3 z-20 pointer-events-auto">
+      <div id="dotIndicators" class="flex items-center gap-1 sm:gap-1.5 max-w-[92vw] overflow-x-auto py-1">
+        <!-- Rendered by JS -->
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT ENGINE (KEY SHAPE CARDS: BIG CIRCLE LEFT, RECTANGLE RIGHT)     -->
+  <!-- ========================================================================= -->
+  <script>
+    // ---------------------------------------------------------------------------
+    // The 14 Authentic ThoughtFlows Branches from User's Screenshots
+    // ---------------------------------------------------------------------------
+    const BRANCHES = [
+      {
+        id: "01",
+        name: "Saravanampatti",
+        isMain: true,
+        region: "Tamil Nadu • Coimbatore",
+        phone: "+91 93845 76852",
+        tel: "+919384576852",
+        image: "branches/branch-01.png"
+      },
+      {
+        id: "02",
+        name: "Gandhipuram",
+        isMain: false,
+        region: "Tamil Nadu • Coimbatore",
+        phone: "+91 93845 76852",
+        tel: "+919384576852",
+        image: "branches/branch-02.png"
+      },
+      {
+        id: "03",
+        name: "Hopes",
+        isMain: false,
+        region: "Tamil Nadu • Coimbatore",
+        phone: "+91 93845 76852",
+        tel: "+919384576852",
+        image: "branches/branch-03.png"
+      },
+      {
+        id: "04",
+        name: "Salem",
+        isMain: false,
+        region: "Tamil Nadu • Salem",
+        phone: "+91 81487 32017",
+        tel: "+918148732017",
+        image: "branches/branch-04.png"
+      },
+      {
+        id: "05",
+        name: "Trichy",
+        isMain: false,
+        region: "Tamil Nadu • Tiruchirappalli",
+        phone: "+91 93845 76852",
+        tel: "+919384576852",
+        image: "branches/branch-05.png"
+      },
+      {
+        id: "06",
+        name: "Theni",
+        isMain: false,
+        region: "Tamil Nadu • Theni",
+        phone: "+91 75388 43236 & +91 93845 76852",
+        tel: "+917538843236",
+        image: "branches/branch-06.png"
+      },
+      {
+        id: "07",
+        name: "Kochi",
+        isMain: false,
+        region: "Kerala • Ernakulam",
+        phone: "+91 90480 23242",
+        tel: "+919048023242",
+        image: "branches/branch-07.png"
+      },
+      {
+        id: "08",
+        name: "Trivandrum",
+        isMain: false,
+        region: "Kerala • Thiruvananthapuram",
+        phone: "+91 90480 23242",
+        tel: "+919048023242",
+        image: "branches/branch-08.png"
+      },
+      {
+        id: "09",
+        name: "Ameerpet",
+        isMain: false,
+        region: "Telangana • Hyderabad",
+        phone: "+91 87907 51742",
+        tel: "+918790751742",
+        image: "branches/branch-09.png"
+      },
+      {
+        id: "10",
+        name: "Dilsukhnagar",
+        isMain: false,
+        region: "Telangana • Hyderabad",
+        phone: "+91 90305 08844",
+        tel: "+919030508844",
+        image: "branches/branch-10.png"
+      },
+      {
+        id: "11",
+        name: "Tirupati",
+        isMain: false,
+        region: "Andhra Pradesh • Tirupati",
+        phone: "+91 87904 24835",
+        tel: "+918790424835",
+        image: "branches/branch-11.png"
+      },
+      {
+        id: "12",
+        name: "Vizag",
+        isMain: false,
+        region: "Andhra Pradesh • Visakhapatnam",
+        phone: "+91 89775 07230",
+        tel: "+918977507230",
+        image: "branches/branch-12.png"
+      },
+      {
+        id: "13",
+        name: "Pune",
+        isMain: false,
+        region: "Maharashtra • Pune",
+        phone: "+91 81213 45955 / +91 72195 57734",
+        tel: "+918121345955",
+        image: "branches/branch-13.png"
+      },
+      {
+        id: "14",
+        name: "Kolhapur",
+        isMain: false,
+        region: "Maharashtra • Kolhapur",
+        phone: "+91 83904 52121 / +91 72195 57734",
+        tel: "+918390452121",
+        image: "branches/branch-14.png"
+      }
+    ];
+
+    const SCALE_BY_DISTANCE = [1, 0.92, 0.84, 0.76, 0.70, 0.65, 0.61, 0.57, 0.54, 0.51, 0.49, 0.47, 0.45, 0.43];
+    const OPACITY_BY_DISTANCE = [1, 0.96, 0.85, 0.42, 0.22, 0.13, 0.08, 0.05, 0.03, 0.02, 0.01, 0, 0, 0];
+
+    const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
+
+    function distanceValue(array, distance) {
+      return array[Math.min(distance, array.length - 1)];
+    }
+
+    // ---------------------------------------------------------------------------
+    // Responsive Geometry: Key Shape (Circle Left, Rectangle Right)
+    // ---------------------------------------------------------------------------
+    let geometry = {};
+
+    function updateGeometry() {
+      const width = window.innerWidth;
+
+      // Card width scales between 330px (mobile) and 640px (desktop)
+      const cardWidth = Math.min(640, Math.max(330, width - 20));
+
+      // Key Shape Geometry (Matching User's Hand Sketch with prominently enlarged image)
+      // Left: Big double-ring circle for image
+      // Right: Rectangular stem/blade for Name & Location
+      let circleSize = 126;
+      let innerImageSize = 110;
+      let rectHeight = 80;
+      let rectRadius = 22;
+      let overlap = 28;
+      let titleFontSize = 19.5;
+      let subFontSize = 13.5;
+
+      if (width < 420) {
+        circleSize = 102;
+        innerImageSize = 88;
+        rectHeight = 68;
+        rectRadius = 18;
+        overlap = 22;
+        titleFontSize = 16;
+        subFontSize = 12;
+      } else if (width < 640) {
+        circleSize = 114;
+        innerImageSize = 98;
+        rectHeight = 74;
+        rectRadius = 20;
+        overlap = 24;
+        titleFontSize = 17.5;
+        subFontSize = 12.5;
+      }
+
+      const cardHeight = circleSize;
+      const isMobile = width < 640;
+      const nearStep = isMobile ? 74 : 86;
+      const farStep = isMobile ? 52 : 62;
+
+      const visibleCardsCount = isMobile ? 3 : 4;
+      const visualHalfHeight = nearStep + (visibleCardsCount - 1) * farStep + (cardHeight * 0.45);
+      const stageHeight = Math.round(visualHalfHeight * 2);
+
+      geometry = {
+        cardWidth,
+        cardHeight,
+        circleSize,
+        innerImageSize,
+        rectHeight,
+        rectRadius,
+        overlap,
+        titleFontSize,
+        subFontSize,
+        nearStep,
+        farStep,
+        stageHeight,
+        centerTop: stageHeight / 2 - cardHeight / 2
+      };
+
+      const canvas = document.getElementById("stackCanvas");
+      if (canvas) {
+        canvas.style.height = `${stageHeight}px`;
+        canvas.style.maxWidth = `${cardWidth}px`;
+      }
+    }
+
+    // ---------------------------------------------------------------------------
+    // Piecewise Interpolation
+    // ---------------------------------------------------------------------------
+    function positionForSelection(index, focusIndex) {
+      const relative = index - focusIndex;
+      if (relative === 0) return 0;
+      const distance = Math.abs(relative);
+      const offset = geometry.nearStep + Math.max(0, distance - 1) * geometry.farStep;
+      return relative < 0 ? -offset : offset;
+    }
+
+    function scaleForSelection(index, focusIndex) {
+      return distanceValue(SCALE_BY_DISTANCE, Math.abs(index - focusIndex));
+    }
+
+    function opacityForSelection(index, focusIndex) {
+      return distanceValue(OPACITY_BY_DISTANCE, Math.abs(index - focusIndex));
+    }
+
+    function interpolateValue(val, getter) {
+      const clamped = clamp(val, 0, BRANCHES.length - 1);
+      const floorIndex = Math.floor(clamped);
+      const ceilIndex = Math.min(floorIndex + 1, BRANCHES.length - 1);
+      const frac = clamped - floorIndex;
+      const v0 = getter(floorIndex);
+      const v1 = getter(ceilIndex);
+      return v0 + (v1 - v0) * frac;
+    }
+
+    // ---------------------------------------------------------------------------
+    // Render Cards DOM (Key Shape: Big Circle Left, Rectangle Right)
+    // ---------------------------------------------------------------------------
+    let currentSelection = 0.0;
+    let selectedIndex = 0;
+    let isDragging = false;
+    let dragStartIndex = 0;
+    let dragStartY = 0;
+    let lastDragY = 0;
+    let lastDragTime = 0;
+    let dragVelocityY = 0;
+    let suppressPressUntil = 0;
+    let animFrameId = null;
+    let springVelocity = 0;
+    let wheelTimeout = null;
+
+    function renderDOM() {
+      const canvas = document.getElementById("stackCanvas");
+      if (!canvas) return;
+
+      updateGeometry();
+
+      canvas.innerHTML = BRANCHES.map((b, index) => `
+        <div id="branch-card-${index}"
+             class="card-element flex items-center"
+             style="
+               top: ${geometry.centerTop}px;
+               width: ${geometry.cardWidth}px;
+               height: ${geometry.cardHeight}px;
+             "
+             onclick="selectCard(${index})">
+          
+          <!-- Key Circular Head (Big Double Ring Circle on Left with Image) -->
+          <div id="key-head-${index}"
+               class="key-head key-head-inactive relative shrink-0 flex items-center justify-center z-10 cursor-pointer"
+               style="
+                 width: ${geometry.circleSize}px;
+                 height: ${geometry.circleSize}px;
+                 margin-right: -${geometry.overlap}px;
+               ">
+            <!-- Inner Ring with Image (Double Ring from sketch) -->
+            <div id="key-inner-${index}"
+                 class="key-inner-ring key-inner-ring-inactive relative flex items-center justify-center"
+                 style="
+                   width: ${geometry.innerImageSize}px;
+                   height: ${geometry.innerImageSize}px;
+                 ">
+              <img src="${b.image}" 
+                   alt="${b.name} Campus" 
+                   class="w-full h-full object-cover object-center rounded-full pointer-events-none" 
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden w-full h-full items-center justify-center bg-brand-navy text-white text-sm font-bold rounded-full">
+                ${b.name.substring(0,2).toUpperCase()}
+              </div>
+            </div>
+
+            <!-- Number Badge on Circle -->
+            <span id="key-badge-${index}"
+                  class="absolute top-0 right-0 z-20 px-1.5 py-0.5 rounded-full font-mono font-bold text-[9px] sm:text-[10px] bg-brand-navy text-white ring-2 ring-white shadow-xs">
+              ${b.id}
+            </span>
+          </div>
+
+          <!-- Key Stem / Blade (Rectangle on Right with Name & Location) -->
+          <div id="key-blade-${index}"
+               class="key-blade key-blade-inactive flex-1 flex items-center justify-between z-0 min-w-0"
+               style="
+                 height: ${geometry.rectHeight}px;
+                 padding-left: ${geometry.overlap + 14}px;
+                 padding-right: 14px;
+                 border-radius: 0 ${geometry.rectRadius}px ${geometry.rectRadius}px 0;
+               ">
+            <!-- Text Details: "Name" & "location" as in hand sketch -->
+            <div class="flex flex-col min-w-0 pr-2 overflow-hidden justify-center">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-serif font-bold text-[#0B2538] tracking-tight truncate"
+                      style="font-size: ${geometry.titleFontSize}px; line-height: 1.2;">
+                  ${b.name}
+                </span>
+                ${b.isMain ? `
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[8.5px] font-mono font-bold bg-[#E6F7F5] text-[#008577] border border-[#008577]/30 shrink-0">
+                    MAIN
+                  </span>
+                ` : ''}
+              </div>
+
+              <!-- Location (city • state) -->
+              <span class="text-[#008577] font-semibold tracking-tight truncate mt-0.5"
+                    style="font-size: ${geometry.subFontSize}px;">
+                ${b.region}
+              </span>
+            </div>
+
+            <!-- Right Action Arrow Button -->
+            <div class="action-btn-circle shrink-0 ml-1">
+              <a href="branch-tour.html?branch=${encodeURIComponent(b.name.toLowerCase())}"
+                 onclick="event.stopPropagation();"
+                 id="arrow-btn-${index}" 
+                 aria-label="View ${b.name} campus photos and videos"
+                 class="w-8 h-8 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      `).join('');
+
+      // Dots Indicator (Light Theme)
+      const dotContainer = document.getElementById("dotIndicators");
+      if (dotContainer) {
+        dotContainer.innerHTML = BRANCHES.map((_, i) => `
+          <button onclick="selectCard(${i})" aria-label="Branch ${i+1}"
+                  class="dot-pill h-1.5 sm:h-2 rounded-full transition-all duration-300 ${i === selectedIndex ? 'w-5 sm:w-6 bg-[#008577]' : 'w-1.5 sm:w-2 bg-slate-300 hover:bg-slate-400'}">
+          </button>
+        `).join('');
+      }
+
+      applyTransforms();
+    }
+
+    function applyTransforms() {
+      BRANCHES.forEach((_, index) => {
+        const card = document.getElementById(`branch-card-${index}`);
+        const head = document.getElementById(`key-head-${index}`);
+        const inner = document.getElementById(`key-inner-${index}`);
+        const blade = document.getElementById(`key-blade-${index}`);
+        const badge = document.getElementById(`key-badge-${index}`);
+        const arrowBtn = document.getElementById(`arrow-btn-${index}`);
+        if (!card) return;
+
+        const translateY = interpolateValue(currentSelection, (focusIdx) => positionForSelection(index, focusIdx));
+        const scale = interpolateValue(currentSelection, (focusIdx) => scaleForSelection(index, focusIdx));
+        const opacity = interpolateValue(currentSelection, (focusIdx) => opacityForSelection(index, focusIdx));
+
+        const targetDistance = Math.abs(index - selectedIndex);
+        const isSelected = index === selectedIndex;
+        const zIndex = 100 - targetDistance;
+
+        card.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
+        card.style.opacity = opacity;
+        card.style.zIndex = zIndex;
+
+        if (isSelected) {
+          if (head) head.className = "key-head key-head-active relative shrink-0 flex items-center justify-center z-10 cursor-pointer";
+          if (inner) inner.className = "key-inner-ring key-inner-ring-active relative flex items-center justify-center";
+          if (blade) blade.className = "key-blade key-blade-active flex-1 flex items-center justify-between z-0 min-w-0";
+          if (badge) badge.className = "absolute top-0 right-0 z-20 px-1.5 py-0.5 rounded-full font-mono font-bold text-[9px] sm:text-[10px] bg-[#008577] text-white ring-2 ring-white shadow-sm";
+          if (arrowBtn) {
+            arrowBtn.className = "w-8 h-8 sm:w-8 sm:h-8 rounded-full bg-[#008577] text-white flex items-center justify-center shadow-md shadow-teal-700/25 hover:scale-105 active:scale-95";
+          }
+        } else {
+          if (head) head.className = "key-head key-head-inactive relative shrink-0 flex items-center justify-center z-10 cursor-pointer";
+          if (inner) inner.className = "key-inner-ring key-inner-ring-inactive relative flex items-center justify-center";
+          if (blade) blade.className = "key-blade key-blade-inactive flex-1 flex items-center justify-between z-0 min-w-0";
+          if (badge) badge.className = "absolute top-0 right-0 z-20 px-1.5 py-0.5 rounded-full font-mono font-bold text-[9px] sm:text-[10px] bg-brand-navy text-white ring-2 ring-white shadow-xs";
+          if (arrowBtn) {
+            arrowBtn.className = "w-8 h-8 sm:w-8 sm:h-8 rounded-full border border-slate-200 text-slate-400 bg-white hover:text-[#008577] hover:border-[#008577] flex items-center justify-center transition-all";
+          }
+        }
+      });
+
+      // Update active dot in Light Theme
+      const nearest = clamp(Math.round(currentSelection), 0, BRANCHES.length - 1);
+      document.querySelectorAll(".dot-pill").forEach((dot, i) => {
+        if (i === nearest) {
+          dot.className = "dot-pill w-5 sm:w-6 h-1.5 sm:h-2 rounded-full bg-[#008577] transition-all duration-300 shadow-xs";
+        } else {
+          dot.className = "dot-pill w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300";
+        }
+      });
+    }
+
+    // ---------------------------------------------------------------------------
+    // Damped Harmonic Spring Physics (stiffness: 260, damping: 25, mass: 0.72)
+    // ---------------------------------------------------------------------------
+    function animateToIndex(targetIndex, initialVelocity = 0) {
+      const target = clamp(targetIndex, 0, BRANCHES.length - 1);
+      selectedIndex = target;
+      springVelocity = initialVelocity;
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+
+      const stiffness = 260;
+      const damping = 25;
+      const mass = 0.72;
+      let lastTime = performance.now();
+
+      function step(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.032);
+        lastTime = now;
+
+        const force = -stiffness * (currentSelection - target);
+        const dampingForce = -damping * springVelocity;
+        const accel = (force + dampingForce) / mass;
+        springVelocity += accel * dt;
+        currentSelection += springVelocity * dt;
+
+        applyTransforms();
+
+        if (Math.abs(currentSelection - target) < 0.001 && Math.abs(springVelocity) < 0.001) {
+          currentSelection = target;
+          applyTransforms();
+          animFrameId = null;
+          return;
+        }
+
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    function selectCard(index) {
+      if (Date.now() < suppressPressUntil) return;
+      if (index === selectedIndex) {
+        // Tapping active card opens its dedicated Photo & Video Tour page
+        const branch = BRANCHES[index];
+        window.location.href = `branch-tour.html?branch=${encodeURIComponent(branch.name.toLowerCase())}`;
+        return;
+      }
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animateToIndex(index);
+    }
+
+    // ---------------------------------------------------------------------------
+    // Smooth Wheel & Trackpad
+    // ---------------------------------------------------------------------------
+    window.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+
+      const dragDistancePerCard = Math.max(geometry.nearStep, 58);
+      const dy = e.deltaY;
+      const normalizedStep = (dy / dragDistancePerCard) * 0.42;
+
+      currentSelection = clamp(currentSelection + normalizedStep, 0, BRANCHES.length - 1);
+      selectedIndex = clamp(Math.round(currentSelection), 0, BRANCHES.length - 1);
+      applyTransforms();
+
+      clearTimeout(wheelTimeout);
+      wheelTimeout = setTimeout(() => {
+        let target = Math.round(currentSelection);
+        if (Math.abs(dy) > 40) {
+          target = dy > 0 ? Math.ceil(currentSelection) : Math.floor(currentSelection);
+        }
+        animateToIndex(clamp(target, 0, BRANCHES.length - 1));
+      }, 75);
+    }, { passive: false });
+
+    // ---------------------------------------------------------------------------
+    // Keyboard Navigation
+    // ---------------------------------------------------------------------------
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        animateToIndex(selectedIndex + 1);
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        animateToIndex(selectedIndex - 1);
+      }
+    });
+
+    // ---------------------------------------------------------------------------
+    // Gesture Engine (Touch & Mouse Drag)
+    // ---------------------------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      renderDOM();
+
+      const onStart = (clientY) => {
+        isDragging = true;
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+
+        dragStartIndex = currentSelection;
+        dragStartY = clientY;
+        lastDragY = clientY;
+        lastDragTime = performance.now();
+        dragVelocityY = 0;
+      };
+
+      const onMove = (clientY) => {
+        if (!isDragging) return;
+
+        const dy = clientY - dragStartY;
+        const now = performance.now();
+        const dt = now - lastDragTime;
+        if (dt > 0) {
+          dragVelocityY = (clientY - lastDragY) / dt;
+          lastDragY = clientY;
+          lastDragTime = now;
+        }
+
+        const dragDistancePerCard = Math.max(geometry.nearStep, 58);
+        const nextValue = dragStartIndex - dy / dragDistancePerCard;
+        currentSelection = clamp(nextValue, 0, BRANCHES.length - 1);
+        selectedIndex = clamp(Math.round(currentSelection), 0, BRANCHES.length - 1);
+        applyTransforms();
+      };
+
+      const onRelease = () => {
+        if (!isDragging) return;
+        isDragging = false;
+
+        suppressPressUntil = Date.now() + 180;
+        const dragDistancePerCard = Math.max(geometry.nearStep, 58);
+
+        // Velocity projection
+        const vy = dragVelocityY;
+        const velocityProjection = vy * 230 * 0.24;
+        const projectedValue = currentSelection - velocityProjection / dragDistancePerCard;
+
+        let target = Math.round(projectedValue);
+
+        if (Math.abs(vy) > 0.6) {
+          target = vy < 0 ? Math.ceil(currentSelection) : Math.floor(currentSelection);
+        }
+
+        target = clamp(target, 0, BRANCHES.length - 1);
+        animateToIndex(target, -vy / dragDistancePerCard);
+      };
+
+      // Mouse Listeners
+      window.addEventListener("mousedown", (e) => {
+        if (e.target.closest("header") || e.target.closest("#dotIndicators") || e.target.closest("a")) return;
+        onStart(e.clientY);
+      });
+      window.addEventListener("mousemove", (e) => {
+        onMove(e.clientY);
+      });
+      window.addEventListener("mouseup", () => {
+        onRelease();
+      });
+
+      // Touch Listeners (Mobile Swipe)
+      window.addEventListener("touchstart", (e) => {
+        if (e.target.closest("header") || e.target.closest("#dotIndicators") || e.target.closest("a")) return;
+        if (e.touches && e.touches[0]) {
+          onStart(e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+          onMove(e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", () => {
+        onRelease();
+      });
+
+      // Resize Listener
+      window.addEventListener("resize", () => {
+        renderDOM();
+      });
+    });
+  </script>
+</body>
+</html>

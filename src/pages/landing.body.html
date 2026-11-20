@@ -1,0 +1,67 @@
+
+
+  <!-- Intro video splash (plays once on load; reveals the site when it ends) -->
+  <div id="introOverlay">
+    <video id="introVideo" class="intro-video" muted playsinline autoplay preload="auto">
+      <source src="intro.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- Atmospheric background glowing orbs -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[680px] h-[380px] sm:h-[680px] bg-teal-400/15 rounded-full blur-[110px] sm:blur-[160px] pointer-events-none -z-10"></div>
+  <div class="absolute bottom-10 right-10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-sky-400/12 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+  <div class="absolute top-10 left-10 w-[260px] sm:w-[420px] h-[260px] sm:h-[420px] bg-indigo-300/15 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+
+  <!-- ========================================================================= -->
+  <!-- MINIMALIST STICKY NAVBAR (LIGHT THEME)                                    -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 shrink-0 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo on Left -->
+      <a href="index.html" class="flex items-center group focus:outline-none">
+        <img src="thoughtflows-logo.png" alt="ThoughtFlows - No:1 Medical Coding Academy" class="h-7 sm:h-8 md:h-9 w-auto object-contain transition-transform group-hover:scale-102" />
+      </a>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN FULL-SCREEN INTERACTIVE 3D STACK SECTION (KEY SHAPE CARDS)           -->
+  <!-- ========================================================================= -->
+  <main id="screenContainer" class="flex-1 flex flex-col items-center justify-between sm:justify-center relative overflow-hidden px-2 sm:px-4 py-2 sm:py-3 w-full cursor-grab active:cursor-grabbing touch-none select-none">
+    
+    <!-- Ambient Radial Glow behind stack -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[620px] h-[340px] sm:h-[620px] bg-teal-200/35 rounded-full blur-[100px] sm:blur-[160px] pointer-events-none"></div>
+
+    <!-- Top Section Header -->
+    <div class="w-full pt-3 sm:pt-4 pb-5 sm:pb-7 px-3 sm:px-4 z-[120] pointer-events-auto flex flex-col items-center text-center shrink-0 -mb-4 sm:-mb-6" style="background:#ffffff; position:relative;">
+      <div class="max-w-xl mx-auto flex flex-col items-center px-4 sm:px-6 py-2.5 sm:py-3.5">
+        <h1 class="text-lg sm:text-2xl md:text-3xl font-extrabold text-[#0B2538] tracking-tight leading-tight">
+          Choose a Branch to Explore Campus Tours &amp; Photos
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 font-normal mt-1 max-w-md mx-auto">
+          Select any campus below to view simulation labs, walkthrough videos, and transit directions.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stack Cards Canvas -->
+    <div id="stackCanvas" class="relative w-full flex items-center justify-center select-none" style="height: 480px; max-width: 640px;">
+      <!-- 14 Branches injected dynamically by JS -->
+    </div>
+
+    <!-- Indicator Dots & Navigation Hint -->
+    <div class="flex flex-col items-center gap-2 mt-2 sm:mt-3 z-20 pointer-events-auto">
+      <div id="dotIndicators" class="flex items-center gap-1 sm:gap-1.5 max-w-[92vw] overflow-x-auto py-1">
+        <!-- Rendered by JS -->
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT ENGINE (KEY SHAPE CARDS: BIG CIRCLE LEFT, RECTANGLE RIGHT)     -->
+  <!-- ========================================================================= -->
+  

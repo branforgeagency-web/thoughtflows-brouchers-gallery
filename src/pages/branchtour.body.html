@@ -1,0 +1,195 @@
+
+
+  <!-- ========================================================================= -->
+  <!-- EXECUTIVE STICKY NAVBAR                                                   -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 shrink-0 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- Left: Logo & Back Link -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a href="#/" class="flex items-center group">
+            <img src="thoughtflows-logo.png" alt="ThoughtFlows Logo" class="h-7 sm:h-8 w-auto object-contain transition-transform group-hover:scale-102" />
+        </a>
+
+        <a href="#/" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brand-navy px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 transition-all bg-white shadow-xs">
+          <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>All 14 Campuses</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN CAMPUS TOUR SHOWCASE                                                 -->
+  <!-- ========================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-8">
+
+    <!-- Campus Hero Banner -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-8 shadow-card relative overflow-hidden">
+      <!-- Ambient decorative gradient orb -->
+      <div class="absolute -top-12 -right-12 w-64 h-64 bg-teal-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+        
+        <!-- Left: Branch Identity & Authentic Thumbnail -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <!-- Double-Ring Key Avatar -->
+          <div class="relative shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-white border-2 border-brand-teal/40 shadow-md">
+            <div class="w-full h-full rounded-full overflow-hidden border border-slate-200">
+              <img id="branchAvatar" src="branches/branch-01.png" alt="Branch Campus" class="w-full h-full object-cover" />
+            </div>
+            <span id="branchNumberBadge" class="absolute -top-1 -right-1 px-2 py-0.5 rounded-full font-mono font-bold text-[10px] bg-brand-navy text-white ring-2 ring-white shadow-xs">
+              01
+            </span>
+          </div>
+
+          <!-- Branch Title & Meta -->
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2 flex-wrap mb-1">
+              <h1 id="branchTitle" class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#0B2538] tracking-tight">
+                Saravanampatti
+              </h1>
+              <span id="branchMainTag" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#E6F7F5] text-[#008577] border border-[#008577]/30">
+                MAIN CAMPUS
+              </span>
+            </div>
+            
+            <p id="branchRegion" class="text-sm sm:text-base font-semibold text-[#008577] flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#008577] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-8-7.5-8-12a8 8 0 1 1 16 0c0 4.5-8 12-8 12z"></path>
+                <circle cx="12" cy="9" r="3"></circle>
+              </svg>
+              <span>Tamil Nadu • Coimbatore</span>
+            </p>
+
+            <p id="branchTagline" class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
+              Premier regional training center featuring ergonomic simulation bays, AAPC CPC mock test suites, and dedicated placement interview suites.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Action Buttons -->
+        <div class="flex shrink-0 flex-col sm:flex-row gap-2">
+          <a id="branchCallBtn" href="tel:+919384576852" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#008577] hover:bg-[#007065] text-white text-xs font-bold transition-all shadow-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Call Campus Desk</span>
+          </a>
+          <a id="branchDirectionsLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B2538] hover:bg-[#143047] text-white text-xs font-bold transition-all shadow-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <span>Directions</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Quick 14 Campus Hopper Bar -->
+      <div class="mt-6 pt-5 border-t border-slate-200/80">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Quick Branch Switcher</span>
+          <span class="text-[11px] font-mono text-slate-400">14 Active Campuses</span>
+        </div>
+        <div id="branchHopperList" class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SIMPLE GRIDS: PHOTOS & VIDEOS                                             -->
+    <!-- ========================================================================= -->
+    
+    <!-- Photos Section -->
+    <!-- Tab Bar -->
+    <div class="flex items-center gap-1 p-1 rounded-2xl bg-slate-100 border border-slate-200 self-start shadow-inner">
+      <button id="tabPhotosBtn" onclick="switchTab('photos')"
+        class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-[#0B2538] shadow-sm">
+        <svg class="w-4 h-4 text-[#008577]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>Photos</span>
+        <span id="photoCountBadge" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+      </button>
+
+      <button id="tabVideosBtn" onclick="switchTab('videos')"
+        class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-500 hover:text-[#0B2538]">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="23 7 16 12 23 17 23 7"></polygon>
+          <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+        </svg>
+        <span>Videos</span>
+        <span id="videoCountBadge" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+      </button>
+    </div>
+
+    <!-- Photos Section -->
+    <section id="photoGallerySection" class="flex flex-col gap-4">
+      <div id="photosGrid" class="grid grid-cols-3 gap-1 sm:gap-1.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videoGallerySection" class="hidden flex-col gap-4">
+      <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- FULL-SCREEN LIGHTBOX MODAL FOR PHOTOS & VIDEOS                            -->
+  <!-- ========================================================================= -->
+  <div id="mediaLightbox" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6 text-white select-none" onclick="onBackdropClick(event)">
+    <!-- Close (outside the slide, top-right of the screen) -->
+    <button onclick="closeLightbox()" aria-label="Close" class="absolute top-4 right-4 z-[60] w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 flex items-center justify-center transition-all text-white cursor-pointer backdrop-blur-sm">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+   <div class="relative w-[96vw] h-[94vh] max-w-7xl rounded-2xl flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+
+    <!-- Center Stage with Media & Navigation -->
+    <div class="relative flex-1 w-full flex items-center justify-center overflow-hidden px-1 sm:px-2 py-1 min-h-0">
+      <!-- Media Element Container -->
+      <div id="modalMediaContainer" class="relative max-h-full max-w-full rounded-xl overflow-hidden flex items-center justify-center touch-none">
+        <!-- Injected dynamically by JS (Img or Video) -->
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button onclick="navigateLightbox(-1); event.stopPropagation();" aria-label="Previous" class="absolute left-2 sm:left-4 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <button onclick="navigateLightbox(1); event.stopPropagation();" aria-label="Next" class="absolute right-2 sm:right-4 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Thumbnail strip (click a thumb to open it in the main slide) -->
+    <div id="modalThumbs" class="shrink-0 w-full flex gap-2 overflow-x-auto no-scrollbar pt-1.5 pb-2"></div>
+
+   </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT: BRANCH DATA & DYNAMIC GALLERY ENGINE                          -->
+  <!-- ========================================================================= -->
+  

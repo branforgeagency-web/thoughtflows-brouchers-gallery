@@ -633,13 +633,20 @@
       v.addEventListener("playing", function () { started = true; applyRate(); });
       try { v.muted = true; v.defaultMuted = true; v.setAttribute("muted", ""); } catch (e) {}
       var pr = v.play && v.play();
-      if (pr && pr.catch) { pr.catch(function () { setTimeout(function () { var p2 = v.play && v.play(); if (p2 && p2.catch) p2.catch(function () {}); applyRate(); }, 300); }); }
+      if (pr && pr.catch) {
+        pr.catch(function () {
+          // Retry once; if autoplay is still blocked (e.g. iOS Low Power Mode), skip the
+          // intro and show the site immediately -- no play button, no frozen frame.
+          var p2 = v.play && v.play();
+          if (p2 && p2.catch) { p2.catch(function () { endIntro(); }); }
+        });
+      }
       // Absolute cap (accounts for 0.8x slowdown) in case 'ended' never fires.
       v.addEventListener("loadedmetadata", function () {
         if (isFinite(v.duration) && v.duration > 0) setTimeout(endIntro, (v.duration / RATE + 2.5) * 1000);
       });
       // Safety: if the video never starts (autoplay blocked / fails), reveal the site.
       var started = false;
-      setTimeout(function () { if (!started && (!v.currentTime || v.currentTime === 0)) endIntro(); }, 8000);
+      setTimeout(function () { if (!started && (!v.currentTime || v.currentTime === 0)) endIntro(); }, 2500);
     })();
   

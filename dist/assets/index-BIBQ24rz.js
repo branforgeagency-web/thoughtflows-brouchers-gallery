@@ -68,7 +68,7 @@ Error generating stack: `+o.message+`
 
   <!-- Intro video splash (plays once on load; reveals the site when it ends) -->
   <div id="introOverlay">
-    <video id="introVideo" class="intro-video" muted playsinline autoplay preload="auto">
+    <video id="introVideo" class="intro-video" muted autoplay playsinline webkit-playsinline="true" preload="auto" disablepictureinpicture disableremoteplayback>
       <source src="intro.mp4" type="video/mp4" />
     </video>
   </div>
@@ -761,20 +761,27 @@ Error generating stack: `+o.message+`
       v.addEventListener("ended", endIntro);
       v.addEventListener("error", endIntro);
       // Play at 0.8x; muted autoplay (allowed without a gesture). Keep trying on a transient reject.
-      v.addEventListener("loadedmetadata", applyRate);
+      // Set the slow rate only AFTER playback starts (setting it before play() can block mobile autoplay).
       v.addEventListener("playing", function () { started = true; applyRate(); });
-      applyRate();
+      try { v.muted = true; v.defaultMuted = true; v.setAttribute("muted", ""); } catch (e) {}
       var pr = v.play && v.play();
-      if (pr && pr.catch) { pr.catch(function () { setTimeout(function () { var p2 = v.play && v.play(); if (p2 && p2.catch) p2.catch(function () {}); applyRate(); }, 300); }); }
+      if (pr && pr.catch) {
+        pr.catch(function () {
+          // Retry once; if autoplay is still blocked (e.g. iOS Low Power Mode), skip the
+          // intro and show the site immediately -- no play button, no frozen frame.
+          var p2 = v.play && v.play();
+          if (p2 && p2.catch) { p2.catch(function () { endIntro(); }); }
+        });
+      }
       // Absolute cap (accounts for 0.8x slowdown) in case 'ended' never fires.
       v.addEventListener("loadedmetadata", function () {
         if (isFinite(v.duration) && v.duration > 0) setTimeout(endIntro, (v.duration / RATE + 2.5) * 1000);
       });
       // Safety: if the video never starts (autoplay blocked / fails), reveal the site.
       var started = false;
-      setTimeout(function () { if (!started && (!v.currentTime || v.currentTime === 0)) endIntro(); }, 8000);
+      setTimeout(function () { if (!started && (!v.currentTime || v.currentTime === 0)) endIntro(); }, 2500);
     })();
-  `;function nc(){return Ui(dp),qe.jsx("div",{className:"w-full h-screen flex flex-col font-sans antialiased landing-bg-surface select-none relative overflow-hidden",dangerouslySetInnerHTML:{__html:cp}})}const fp=`
+  `;function nc(){return W.useEffect(()=>{const s=document.documentElement,f=document.body,u={d:s.style.overflow,bo:f.style.overflow,bt:f.style.touchAction};return s.style.overflow="hidden",f.style.overflow="hidden",f.style.touchAction="none",()=>{s.style.overflow=u.d,f.style.overflow=u.bo,f.style.touchAction=u.bt}},[]),Ui(dp),qe.jsx("div",{className:"w-full h-screen flex flex-col font-sans antialiased landing-bg-surface select-none relative overflow-hidden",dangerouslySetInnerHTML:{__html:cp}})}const fp=`
 
   <!-- ========================================================================= -->
   <!-- EXECUTIVE STICKY NAVBAR                                                   -->

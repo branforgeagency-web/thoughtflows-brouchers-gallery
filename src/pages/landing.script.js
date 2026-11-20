@@ -629,9 +629,9 @@
       v.addEventListener("ended", endIntro);
       v.addEventListener("error", endIntro);
       // Play at 0.8x; muted autoplay (allowed without a gesture). Keep trying on a transient reject.
-      v.addEventListener("loadedmetadata", applyRate);
+      // Set the slow rate only AFTER playback starts (setting it before play() can block mobile autoplay).
       v.addEventListener("playing", function () { started = true; applyRate(); });
-      applyRate();
+      try { v.muted = true; v.defaultMuted = true; v.setAttribute("muted", ""); } catch (e) {}
       var pr = v.play && v.play();
       if (pr && pr.catch) { pr.catch(function () { setTimeout(function () { var p2 = v.play && v.play(); if (p2 && p2.catch) p2.catch(function () {}); applyRate(); }, 300); }); }
       // Absolute cap (accounts for 0.8x slowdown) in case 'ended' never fires.

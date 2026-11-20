@@ -189,6 +189,9 @@
       mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);
       mask-composite:intersect}
     #introOverlay.intro-fading .intro-video{opacity:0}
+    #introOverlay .intro-video::-webkit-media-controls-start-playback-button{display:none !important;-webkit-appearance:none;}
+    #introOverlay .intro-video::-webkit-media-controls{display:none !important;}
+    #introOverlay .intro-video::-webkit-media-controls-panel{display:none !important;}
   
 
     * {

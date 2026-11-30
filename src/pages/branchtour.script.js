@@ -349,18 +349,34 @@
       container.innerHTML = Object.keys(BRANCHES_DATA).map(key => {
         const b = BRANCHES_DATA[key];
         const isSelected = key === activeBranchKey;
+        const parts = (b.region || '').split('•').map(x => x.trim());
+        const place = parts[1] || parts[0] || '';
         return `
-          <button onclick="changeBranch('${key}')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-            isSelected 
-              ? 'bg-[#0B2538] text-white shadow-xs' 
-              : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0B2538]'
-          }">
-            <img src="${b.avatar}" alt="${b.name}" class="w-4 h-4 rounded-full object-cover" />
-            <span>${b.name}</span>
-            <span class="text-[10px] font-mono opacity-70">#${b.id}</span>
+          <button onclick="changeBranch('${key}')" ${isSelected ? 'data-active="1" aria-current="true"' : ''}
+            class="group relative shrink-0 w-[7.25rem] h-[9.25rem] sm:w-36 sm:h-44 rounded-2xl overflow-hidden text-left cursor-pointer transition-all duration-300"
+            style="scroll-snap-align:start; ${isSelected
+              ? 'box-shadow:0 0 0 2px #fff, 0 14px 30px -10px rgba(0,0,0,.7);'
+              : 'box-shadow:0 0 0 1px rgba(255,255,255,.22);'}">
+            <img src="${b.avatar}" alt="${b.name}" loading="lazy" draggable="false"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 ${isSelected ? '' : 'opacity-90'}" />
+            <span class="absolute inset-0" style="background:linear-gradient(0deg, rgba(6,22,43,.95) 0%, rgba(6,22,43,.35) 50%, rgba(6,22,43,.05) 100%)"></span>
+            ${isSelected
+              ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white text-[#06162B] text-[9px] font-extrabold tracking-wider">CURRENT</span>'
+              : `<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-md text-[9px] font-mono font-bold text-white/90" style="background:rgba(6,22,43,.45)">#${b.id}</span>`}
+            <span class="absolute left-2.5 right-2.5 bottom-2.5">
+              <span class="block text-[9px] font-bold uppercase tracking-wider text-white/70 truncate">${place}</span>
+              <span class="block text-[13px] sm:text-sm font-bold leading-tight text-white">${b.name}</span>
+            </span>
           </button>
         `;
       }).join('');
+
+      // Keep the current campus visible in the carousel
+      const active = container.querySelector('[data-active]');
+      if (active) {
+        const left = active.offsetLeft - (container.clientWidth - active.clientWidth) / 2;
+        requestAnimationFrame(() => container.scrollTo({ left: Math.max(0, left), behavior: 'smooth' }));
+      }
     }
 
     function changeBranch(key) {
@@ -382,7 +398,15 @@
       // Update Hero Elements
       const avEl = document.getElementById("branchAvatar"); if (avEl) avEl.src = data.avatar;
       const bannerEl = document.getElementById("branchBanner");
-      if (bannerEl) bannerEl.src = (data.photos && data.photos[0] && data.photos[0].image) ? data.photos[0].image : data.avatar;
+      if (bannerEl) {
+        const nextSrc = (data.photos && data.photos[0] && data.photos[0].image) ? data.photos[0].image : data.avatar;
+        if (bannerEl.getAttribute('src') !== nextSrc) {
+          bannerEl.style.opacity = '0';
+          const swap = new Image();
+          swap.onload = swap.onerror = () => { bannerEl.src = nextSrc; bannerEl.style.opacity = '1'; };
+          swap.src = nextSrc;
+        }
+      }
       document.getElementById("branchNumberBadge").textContent = data.id;
       document.getElementById("branchTitle").textContent = data.name;
       document.getElementById("branchRegion").innerHTML = `

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAF8F6"/>
+      <stop offset="0.55" stop-color="#F6FCFB"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="0.12" cy="0.05" r="0.55">
+      <stop offset="0" stop-color="#00A896" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#00A896" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowSky" cx="0.9" cy="0.1" r="0.5">
+      <stop offset="0" stop-color="#0284C7" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMid" cx="0.5" cy="1" r="0.6">
+      <stop offset="0" stop-color="#5EEAD4" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#0B2538" fill-opacity="0.07"/>
+    </pattern>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00A896" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#00A896" stop-opacity="0.55"/>
+      <stop offset="0.75" stop-color="#0284C7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0284C7" stop-opacity="0"/>
+    </linearGradient>
+    <g id="bird"><path d="M0 6 C 6 0, 11 0, 14 6 C 17 0, 22 0, 28 6 C 22 3, 17 4, 14 9 C 11 4, 6 3, 0 6 Z"/></g>
+    <g id="chip">
+      <rect x="0" y="0" rx="14" ry="14" height="30" fill="#FFFFFF" fill-opacity="0.75" stroke="#00A896" stroke-opacity="0.35"/>
+    </g>
+  </defs>
+
+  <!-- base + glows + dot grid -->
+  <rect width="1440" height="600" fill="url(#base)"/>
+  <rect width="1440" height="600" fill="url(#glowTeal)"/>
+  <rect width="1440" height="600" fill="url(#glowSky)"/>
+  <rect width="1440" height="600" fill="url(#glowMid)"/>
+  <rect width="1440" height="600" fill="url(#dots)"/>
+
+  <!-- big soft organic shapes in the corners -->
+  <path d="M-60 -40 C 120 -20, 260 40, 300 140 C 330 220, 250 280, 120 270 C 20 262, -60 200, -80 120 Z" fill="#00A896" fill-opacity="0.07"/>
+  <path d="M1500 -30 C 1330 -20, 1190 40, 1160 130 C 1135 210, 1220 260, 1340 250 C 1430 242, 1500 190, 1520 110 Z" fill="#0284C7" fill-opacity="0.06"/>
+
+  <!-- flowing "thought flow" lines across the top -->
+  <g fill="none" stroke="url(#flow)" stroke-linecap="round">
+    <path d="M-20 40 C 240 -10, 420 110, 720 60 S 1180 0, 1460 70" stroke-width="2.2"/>
+    <path d="M-20 62 C 260 14, 440 128, 720 82 S 1190 22, 1460 92" stroke-width="1.4" stroke-opacity="0.7"/>
+    <path d="M-20 84 C 280 40, 460 146, 720 104 S 1200 46, 1460 114" stroke-width="1" stroke-opacity="0.5"/>
+  </g>
+  <!-- and along the bottom (seen on phones) -->
+  <g fill="none" stroke="url(#flow)" stroke-linecap="round">
+    <path d="M-20 520 C 260 470, 470 580, 760 520 S 1200 470, 1460 540" stroke-width="2"/>
+    <path d="M-20 545 C 280 498, 490 600, 760 545 S 1210 496, 1460 565" stroke-width="1.2" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- birds (logo motif) rising from left edge -->
+  <g fill="#00A896">
+    <use href="#bird" transform="translate(70 200) scale(1.1)" fill-opacity="0.55"/>
+    <use href="#bird" transform="translate(130 160) scale(0.9)" fill-opacity="0.45"/>
+    <use href="#bird" transform="translate(190 130) scale(0.75)" fill-opacity="0.38"/>
+    <use href="#bird" transform="translate(245 110) scale(0.6)" fill-opacity="0.3"/>
+    <use href="#bird" transform="translate(292 96) scale(0.48)" fill-opacity="0.24"/>
+  </g>
+  <!-- birds on the right edge -->
+  <g fill="#0284C7">
+    <use href="#bird" transform="translate(1300 190) scale(1)" fill-opacity="0.45"/>
+    <use href="#bird" transform="translate(1250 150) scale(0.8)" fill-opacity="0.36"/>
+    <use href="#bird" transform="translate(1205 122) scale(0.62)" fill-opacity="0.28"/>
+  </g>
+  <!-- birds bottom-right (phones) -->
+  <g fill="#00A896">
+    <use href="#bird" transform="translate(960 470) scale(0.9)" fill-opacity="0.4"/>
+    <use href="#bird" transform="translate(1010 445) scale(0.7)" fill-opacity="0.32"/>
+    <use href="#bird" transform="translate(1052 428) scale(0.55)" fill-opacity="0.25"/>
+  </g>
+
+  <!-- floating medical-coding tags at the sides -->
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#008577">
+    <g transform="translate(40 120) rotate(-8)"><rect width="108" height="30" rx="15" fill="#fff" fill-opacity="0.8" stroke="#00A896" stroke-opacity="0.35"/><text x="54" y="20" text-anchor="middle">ICD-10-CM</text></g>
+    <g transform="translate(170 205) rotate(5)" opacity="0.85"><rect width="60" height="30" rx="15" fill="#fff" fill-opacity="0.8" stroke="#00A896" stroke-opacity="0.35"/><text x="30" y="20" text-anchor="middle">CPT</text></g>
+    <g transform="translate(300 40) rotate(-4)" opacity="0.7"><rect width="70" height="28" rx="14" fill="#fff" fill-opacity="0.8" stroke="#00A896" stroke-opacity="0.3"/><text x="35" y="19" text-anchor="middle">99213</text></g>
+    <g transform="translate(1240 50) rotate(6)" fill="#0369A1"><rect width="80" height="30" rx="15" fill="#fff" fill-opacity="0.8" stroke="#0284C7" stroke-opacity="0.35"/><text x="40" y="20" text-anchor="middle">HCPCS</text></g>
+    <g transform="translate(1120 205) rotate(-6)" opacity="0.85"><rect width="84" height="30" rx="15" fill="#fff" fill-opacity="0.8" stroke="#00A896" stroke-opacity="0.35"/><text x="42" y="20" text-anchor="middle">Z00.00</text></g>
+    <g transform="translate(1330 140) rotate(-3)" opacity="0.75" fill="#0369A1"><rect width="56" height="28" rx="14" fill="#fff" fill-opacity="0.8" stroke="#0284C7" stroke-opacity="0.3"/><text x="28" y="19" text-anchor="middle">DRG</text></g>
+    <!-- phones: under the text -->
+    <g transform="translate(400 480) rotate(-5)" opacity="0.7"><rect width="62" height="28" rx="14" fill="#fff" fill-opacity="0.8" stroke="#00A896" stroke-opacity="0.3"/><text x="31" y="19" text-anchor="middle">E/M</text></g>
+  </g>
+
+  <!-- tiny sparkle accents -->
+  <g fill="#00A896">
+    <path d="M370 170 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" fill-opacity="0.45"/>
+    <path d="M1070 110 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5 Z" fill-opacity="0.4"/>
+    <path d="M880 500 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5 Z" fill-opacity="0.35"/>
+  </g>
+</svg>

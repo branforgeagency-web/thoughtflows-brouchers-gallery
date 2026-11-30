@@ -154,8 +154,8 @@
       // Key Shape Geometry (Matching User's Hand Sketch with prominently enlarged image)
       // Left: Big double-ring circle for image
       // Right: Rectangular stem/blade for Name & Location
-      let circleSize = 126;
-      let innerImageSize = 110;
+      let circleSize = 140;
+      let innerImageSize = 136;
       let rectHeight = 80;
       let rectRadius = 22;
       let overlap = 28;
@@ -163,16 +163,16 @@
       let subFontSize = 13.5;
 
       if (width < 420) {
-        circleSize = 102;
-        innerImageSize = 88;
+        circleSize = 114;
+        innerImageSize = 110;
         rectHeight = 68;
         rectRadius = 18;
         overlap = 22;
         titleFontSize = 16;
         subFontSize = 12;
       } else if (width < 640) {
-        circleSize = 114;
-        innerImageSize = 98;
+        circleSize = 128;
+        innerImageSize = 124;
         rectHeight = 74;
         rectRadius = 20;
         overlap = 24;

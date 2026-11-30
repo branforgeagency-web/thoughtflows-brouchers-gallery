@@ -380,7 +380,7 @@
       if (!data) return;
 
       // Update Hero Elements
-      document.getElementById("branchAvatar").src = data.avatar;
+      const avEl = document.getElementById("branchAvatar"); if (avEl) avEl.src = data.avatar;
       const bannerEl = document.getElementById("branchBanner");
       if (bannerEl) bannerEl.src = (data.photos && data.photos[0] && data.photos[0].image) ? data.photos[0].image : data.avatar;
       document.getElementById("branchNumberBadge").textContent = data.id;
@@ -396,7 +396,8 @@
 
       const mainTag = document.getElementById("branchMainTag");
       if (mainTag) {
-        mainTag.style.display = data.isMain ? 'inline-block' : 'none';
+        mainTag.textContent = data.isMain ? 'MAIN CAMPUS' : 'BRANCH CAMPUS';
+        mainTag.style.display = 'inline-flex';
       }
 
       // Update Call & Directions links
@@ -416,6 +417,8 @@
       if (pCount) pCount.textContent = data.photos.length;
       const vCount = document.getElementById("videoCountBadge");
       if (vCount) vCount.textContent = data.videos.length;
+      const hp = document.getElementById("heroPhotoCount"); if (hp) hp.textContent = data.photos.length;
+      const hv = document.getElementById("heroVideoCount"); if (hv) hv.textContent = data.videos.length;
 
       // Render Simple Grids
       renderPhotos(data.photos);

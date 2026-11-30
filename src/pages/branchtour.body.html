@@ -112,10 +112,22 @@
       <!-- Quick Branch Switcher — image card carousel -->
       <div class="mt-8">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-white/90">Explore other campuses</span>
-          <span class="text-[11px] font-mono text-white/60">14 Active Campuses</span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-white/90 whitespace-nowrap">Explore other campuses</span>
+          <div class="flex items-center gap-2.5">
+            <span class="hidden sm:inline text-[11px] font-mono text-white/60 whitespace-nowrap">14 Active Campuses</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="hopPrev" onclick="scrollHopper(-1)" aria-label="Previous campuses"
+                class="tf-glass w-8 h-8 rounded-full grid place-items-center text-white hover:bg-white/30 active:scale-95 transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-default">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" id="hopNext" onclick="scrollHopper(1)" aria-label="Next campuses"
+                class="tf-glass w-8 h-8 rounded-full grid place-items-center text-white hover:bg-white/30 active:scale-95 transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-default">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
         </div>
-        <div id="branchHopperList" class="relative flex items-stretch gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 pt-1">
+        <div id="branchHopperList" class="relative flex items-end gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 pt-1">
           <!-- Populated by JS -->
         </div>
       </div>

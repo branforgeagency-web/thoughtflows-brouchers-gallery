@@ -266,6 +266,12 @@
       // 2. Render Branch Hopper Bar
       renderBranchHopper();
       enableDragScroll(document.getElementById("branchHopperList"));
+      const hop = document.getElementById("branchHopperList");
+      if (hop && !hop.dataset.arrowsBound) {
+        hop.dataset.arrowsBound = "1";
+        hop.addEventListener("scroll", updateHopperArrows, { passive: true });
+        window.addEventListener("resize", updateHopperArrows);
+      }
 
       // 3. Load Branch Data
       loadBranch(activeBranchKey);
@@ -353,7 +359,7 @@
         const place = parts[1] || parts[0] || '';
         return `
           <button onclick="changeBranch('${key}')" ${isSelected ? 'data-active="1" aria-current="true"' : ''}
-            class="group relative shrink-0 w-[7.25rem] h-[9.25rem] sm:w-36 sm:h-44 rounded-2xl overflow-hidden text-left cursor-pointer transition-all duration-300"
+            class="group relative shrink-0 ${isSelected ? 'w-[8.5rem] h-[11rem] sm:w-[10.5rem] sm:h-[13rem]' : 'w-[7.25rem] h-[9.25rem] sm:w-36 sm:h-44'} rounded-2xl overflow-hidden text-left cursor-pointer transition-all duration-300"
             style="scroll-snap-align:start; ${isSelected
               ? 'box-shadow:0 0 0 2px #fff, 0 14px 30px -10px rgba(0,0,0,.7);'
               : 'box-shadow:0 0 0 1px rgba(255,255,255,.22);'}">
@@ -365,7 +371,7 @@
               : `<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-md text-[9px] font-mono font-bold text-white/90" style="background:rgba(6,22,43,.45)">#${b.id}</span>`}
             <span class="absolute left-2.5 right-2.5 bottom-2.5">
               <span class="block text-[9px] font-bold uppercase tracking-wider text-white/70 truncate">${place}</span>
-              <span class="block text-[13px] sm:text-sm font-bold leading-tight text-white">${b.name}</span>
+              <span class="block ${isSelected ? 'text-[15px] sm:text-base' : 'text-[13px] sm:text-sm'} font-bold leading-tight text-white">${b.name}</span>
             </span>
           </button>
         `;
@@ -377,6 +383,26 @@
         const left = active.offsetLeft - (container.clientWidth - active.clientWidth) / 2;
         requestAnimationFrame(() => container.scrollTo({ left: Math.max(0, left), behavior: 'smooth' }));
       }
+      setTimeout(updateHopperArrows, 450);
+    }
+
+    // Carousel arrows: slide by roughly two cards; dim an arrow at either end.
+    function scrollHopper(dir) {
+      const el = document.getElementById("branchHopperList");
+      if (!el) return;
+      const card = el.querySelector("button");
+      const step = card ? (card.offsetWidth + 12) * 2 : el.clientWidth * 0.8;
+      el.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
+
+    function updateHopperArrows() {
+      const el = document.getElementById("branchHopperList");
+      const prev = document.getElementById("hopPrev");
+      const next = document.getElementById("hopNext");
+      if (!el || !prev || !next) return;
+      const max = el.scrollWidth - el.clientWidth - 20;
+      prev.disabled = el.scrollLeft <= 20;
+      next.disabled = el.scrollLeft >= max;
     }
 
     function changeBranch(key) {

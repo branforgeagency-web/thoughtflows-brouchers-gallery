@@ -11,18 +11,17 @@
         phone: "+91 93845 76852",
         tel: "+919384576852",
         avatar: "branches/branch-01.png",
+        banner: "branches/branch-01-banner.jpg",
         tagline: "Global Headquarters featuring primary ICD-10 simulation labs, executive conference halls, and central placement operations.",
         photos: [
-          { title: "Dual-Monitor ICD-10 & CPT Clinical Lab", category: "labs", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80", desc: "Equipped with dual HD IPS panels, 3M Codefinder encoder workstations, and ICD-10-CM / CPT reference libraries." },
-          { title: "Executive Coding Lecture Theater", category: "studios", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80", desc: "Acoustically treated amphitheater with laser 4K projection for anatomical chart abstraction lectures." },
-          { title: "Cherry Blossom Collaborative Lounge", category: "lounge", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80", desc: "Ergonomic study breakout pod with ultra-fast Wi-Fi 6 for peer medical review discussions." },
-          { title: "Enterprise Healthcare Recruitment Suite", category: "placement", image: "https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?auto=format&fit=crop&w=1000&q=80", desc: "Private client tele-interview bays equipped for Optum, Omega, and Access Healthcare campus placements." },
-          { title: "AAPC CPC Mock Examination Hall", category: "labs", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=80", desc: "Timed examination desks replicating live AAPC proctored board testing conditions." },
-          { title: "Faculty Mentorship & Counseling Cabin", category: "placement", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80", desc: "Dedicated one-on-one medical record analysis desks with CPC-certified senior mentors." },
-          { title: "Reception & Student Welcome Desk", category: "lounge", image: "https://picsum.photos/seed/tf-reception/1000/700", desc: "Demo image — front office and candidate check-in area." },
-          { title: "Medical Records Abstraction Bay", category: "labs", image: "https://picsum.photos/seed/tf-records/1000/700", desc: "Demo image — workstation cluster for chart abstraction practice." },
-          { title: "Group Discussion Studio", category: "studios", image: "https://picsum.photos/seed/tf-studio/1000/700", desc: "Demo image — collaborative learning studio." },
-          { title: "Campus Cafeteria & Breakout Zone", category: "lounge", image: "https://picsum.photos/seed/tf-cafe/1000/700", desc: "Demo image — student relaxation and networking space." }
+          { title: "Saravanampatti Campus — Interior 01", category: "interior", image: "branchphotos/saravanampatti/saravanampatti-01.jpg", desc: "Interior view of the ThoughtFlows Saravanampatti campus." },
+          { title: "Saravanampatti Campus — Interior 02", category: "interior", image: "branchphotos/saravanampatti/saravanampatti-02.jpg", desc: "Interior view of the ThoughtFlows Saravanampatti campus." },
+          { title: "Saravanampatti Campus — Interior 03", category: "interior", image: "branchphotos/saravanampatti/saravanampatti-03.jpg", desc: "Interior view of the ThoughtFlows Saravanampatti campus." },
+          { title: "Saravanampatti Campus — Interior 04", category: "interior", image: "branchphotos/saravanampatti/saravanampatti-04.jpg", desc: "Interior view of the ThoughtFlows Saravanampatti campus." },
+          { title: "Saravanampatti Campus — Interior 05", category: "interior", image: "branchphotos/saravanampatti/saravanampatti-05.jpg", desc: "Interior view of the ThoughtFlows Saravanampatti campus." },
+          { title: "Saravanampatti Campus — Interior 06", category: "interior", image: "branchphotos/saravanampatti/saravanampatti-06.jpg", desc: "Interior view of the ThoughtFlows Saravanampatti campus." },
+          { title: "Saravanampatti Campus — Interior 07", category: "interior", image: "branchphotos/saravanampatti/saravanampatti-07.jpg", desc: "Interior view of the ThoughtFlows Saravanampatti campus." },
+          { title: "Saravanampatti Campus — Interior 08", category: "interior", image: "branchphotos/saravanampatti/saravanampatti-08.jpg", desc: "Interior view of the ThoughtFlows Saravanampatti campus." }
         ],
         videos: [
           { title: "Saravanampatti Campus 4K Tour", duration: "02:45", poster: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80", src: "https://media.w3.org/2010/05/sintel/trailer.mp4", desc: "Full walkthrough from reception through coding labs to placement interview rooms." },
@@ -40,12 +39,16 @@
         phone: "+91 93845 76852",
         tel: "+919384576852",
         avatar: "branches/branch-02.png",
+        banner: "branches/branch-02-banner.jpg",
         tagline: "Centrally located training studio next to Gandhipuram Central Bus Terminus with high-capacity simulation labs.",
         photos: [
-          { title: "Central Bus Terminus Coding Studio", category: "labs", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80", desc: "Spacious dual-monitor workstation floor designed for intensive chart review." },
-          { title: "Acoustic Seminar Hall", category: "studios", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=80", desc: "Sound-isolated lecture room for clinical coding specialty modules." },
-          { title: "Breakout Study Bays", category: "lounge", image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1000&q=80", desc: "Quiet collaborative spaces for medical terminology and anatomy flashcard study." },
-          { title: "HR Interview Room", category: "placement", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80", desc: "Mock interview environment for corporate recruitment readiness." }
+          { title: "Gandhipuram Campus — Interior 01", category: "interior", image: "branchphotos/gandhipuram/gandhipuram-01.jpg", desc: "Interior view of the ThoughtFlows Gandhipuram campus." },
+          { title: "Gandhipuram Campus — Interior 02", category: "interior", image: "branchphotos/gandhipuram/gandhipuram-02.jpg", desc: "Interior view of the ThoughtFlows Gandhipuram campus." },
+          { title: "Gandhipuram Campus — Interior 03", category: "interior", image: "branchphotos/gandhipuram/gandhipuram-03.jpg", desc: "Interior view of the ThoughtFlows Gandhipuram campus." },
+          { title: "Gandhipuram Campus — Interior 04", category: "interior", image: "branchphotos/gandhipuram/gandhipuram-04.jpg", desc: "Interior view of the ThoughtFlows Gandhipuram campus." },
+          { title: "Gandhipuram Campus — Interior 05", category: "interior", image: "branchphotos/gandhipuram/gandhipuram-05.jpg", desc: "Interior view of the ThoughtFlows Gandhipuram campus." },
+          { title: "Gandhipuram Campus — Interior 06", category: "interior", image: "branchphotos/gandhipuram/gandhipuram-06.jpg", desc: "Interior view of the ThoughtFlows Gandhipuram campus." },
+          { title: "Gandhipuram Campus — Interior 07", category: "interior", image: "branchphotos/gandhipuram/gandhipuram-07.jpg", desc: "Interior view of the ThoughtFlows Gandhipuram campus." }
         ],
         videos: [
           { title: "Gandhipuram Campus Overview", duration: "02:10", poster: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80", desc: "Step inside our high-connectivity city center campus." },
@@ -60,10 +63,18 @@
         phone: "+91 93845 76852",
         tel: "+919384576852",
         avatar: "branches/branch-03.png",
+        banner: "branches/branch-03-banner.jpg",
         tagline: "Located on Avinashi Road near PSG Tech with modern glass-facade learning studios and tech amenities.",
         photos: [
-          { title: "Avinashi Road Clinical Bay", category: "labs", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80", desc: "Hi-tech coding studio equipped with high-speed leased line fiber." },
-          { title: "Executive Classroom", category: "studios", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80", desc: "Smart screen display systems for ICD-10 guidelines." }
+          { title: "Hopes Campus — Interior 01", category: "interior", image: "branchphotos/hopes/hopes-01.jpg", desc: "Interior view of the ThoughtFlows Hopes campus." },
+          { title: "Hopes Campus — Interior 02", category: "interior", image: "branchphotos/hopes/hopes-02.jpg", desc: "Interior view of the ThoughtFlows Hopes campus." },
+          { title: "Hopes Campus — Interior 03", category: "interior", image: "branchphotos/hopes/hopes-03.jpg", desc: "Interior view of the ThoughtFlows Hopes campus." },
+          { title: "Hopes Campus — Interior 04", category: "interior", image: "branchphotos/hopes/hopes-04.jpg", desc: "Interior view of the ThoughtFlows Hopes campus." },
+          { title: "Hopes Campus — Interior 05", category: "interior", image: "branchphotos/hopes/hopes-05.jpg", desc: "Interior view of the ThoughtFlows Hopes campus." },
+          { title: "Hopes Campus — Interior 06", category: "interior", image: "branchphotos/hopes/hopes-06.jpg", desc: "Interior view of the ThoughtFlows Hopes campus." },
+          { title: "Hopes Campus — Interior 07", category: "interior", image: "branchphotos/hopes/hopes-07.jpg", desc: "Interior view of the ThoughtFlows Hopes campus." },
+          { title: "Hopes Campus — Interior 08", category: "interior", image: "branchphotos/hopes/hopes-08.jpg", desc: "Interior view of the ThoughtFlows Hopes campus." },
+          { title: "Hopes Campus — Interior 09", category: "interior", image: "branchphotos/hopes/hopes-09.jpg", desc: "Interior view of the ThoughtFlows Hopes campus." }
         ],
         videos: [
           { title: "Hopes Campus Virtual Tour", duration: "02:00", poster: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80", desc: "Tour the Avinashi Road facility and student labs." }
@@ -125,9 +136,14 @@
         phone: "+91 90480 23242",
         tel: "+919048023242",
         avatar: "branches/branch-07.png",
+        banner: "branches/branch-07-banner.jpg",
         tagline: "Kerala hub in Ernakulam with premier AAPC exam preparation studio and international healthcare recruiters.",
         photos: [
-          { title: "Kochi Marine Drive Facility", category: "labs", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80", desc: "Contemporary aesthetic paired with high-performance coding terminals." }
+          { title: "Kochi Campus — Interior 01", category: "interior", image: "branchphotos/kochi/kochi-01.jpg", desc: "Interior view of the ThoughtFlows Kochi campus." },
+          { title: "Kochi Campus — Interior 02", category: "interior", image: "branchphotos/kochi/kochi-02.jpg", desc: "Interior view of the ThoughtFlows Kochi campus." },
+          { title: "Kochi Campus — Interior 03", category: "interior", image: "branchphotos/kochi/kochi-03.jpg", desc: "Interior view of the ThoughtFlows Kochi campus." },
+          { title: "Kochi Campus — Interior 04", category: "interior", image: "branchphotos/kochi/kochi-04.jpg", desc: "Interior view of the ThoughtFlows Kochi campus." },
+          { title: "Kochi Campus — Interior 05", category: "interior", image: "branchphotos/kochi/kochi-05.jpg", desc: "Interior view of the ThoughtFlows Kochi campus." }
         ],
         videos: [
           { title: "Kochi Ernakulam Campus Video", duration: "02:20", poster: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80", desc: "Walk through Kerala's top medical coding academy campus." }
@@ -143,7 +159,13 @@
         avatar: "branches/branch-08.png",
         tagline: "Capital city campus near Technopark with close ties to enterprise healthcare IT clients.",
         photos: [
-          { title: "Technopark Gateway Studio", category: "labs", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80", desc: "IT-grade infrastructure with seamless mock client interview pods." }
+          { title: "Trivandrum Campus — Interior 01", category: "interior", image: "branchphotos/trivandrum/trivandrum-interior-01.jpg", desc: "Interior view of the ThoughtFlows Trivandrum campus." },
+          { title: "Trivandrum Campus — Interior 02", category: "interior", image: "branchphotos/trivandrum/trivandrum-interior-02.jpg", desc: "Interior view of the ThoughtFlows Trivandrum campus." },
+          { title: "Trivandrum Campus — Interior 03", category: "interior", image: "branchphotos/trivandrum/trivandrum-interior-03.jpg", desc: "Interior view of the ThoughtFlows Trivandrum campus." },
+          { title: "Trivandrum Campus — Interior 04", category: "interior", image: "branchphotos/trivandrum/trivandrum-interior-04.jpg", desc: "Interior view of the ThoughtFlows Trivandrum campus." },
+          { title: "Trivandrum Campus — Interior 05", category: "interior", image: "branchphotos/trivandrum/trivandrum-interior-05.jpg", desc: "Interior view of the ThoughtFlows Trivandrum campus." },
+          { title: "Trivandrum Campus — Interior 06", category: "interior", image: "branchphotos/trivandrum/trivandrum-interior-06.jpg", desc: "Interior view of the ThoughtFlows Trivandrum campus." },
+          { title: "Trivandrum Campus — Interior 07", category: "interior", image: "branchphotos/trivandrum/trivandrum-interior-07.jpg", desc: "Interior view of the ThoughtFlows Trivandrum campus." }
         ],
         videos: [
           { title: "Trivandrum Center Showcase", duration: "01:50", poster: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80", desc: "Virtual tour of our Thiruvananthapuram branch." }
@@ -157,9 +179,21 @@
         phone: "+91 87907 51742",
         tel: "+918790751742",
         avatar: "branches/branch-09.png",
+        banner: "branches/branch-09-banner.jpg",
         tagline: "Hyderabad education hub campus connected via Metro with dual-monitor coding studios.",
         photos: [
-          { title: "Hyderabad Metro Coding Hub", category: "labs", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80", desc: "High-density computer lab with individual student dual monitors." }
+          { title: "Ameerpet Campus — Interior 01", category: "interior", image: "branchphotos/ameerpet/ameerpet-01.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 02", category: "interior", image: "branchphotos/ameerpet/ameerpet-02.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 03", category: "interior", image: "branchphotos/ameerpet/ameerpet-03.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 04", category: "interior", image: "branchphotos/ameerpet/ameerpet-04.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 05", category: "interior", image: "branchphotos/ameerpet/ameerpet-05.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 06", category: "interior", image: "branchphotos/ameerpet/ameerpet-06.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 07", category: "interior", image: "branchphotos/ameerpet/ameerpet-07.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 08", category: "interior", image: "branchphotos/ameerpet/ameerpet-08.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 09", category: "interior", image: "branchphotos/ameerpet/ameerpet-09.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 10", category: "interior", image: "branchphotos/ameerpet/ameerpet-10.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 11", category: "interior", image: "branchphotos/ameerpet/ameerpet-11.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." },
+          { title: "Ameerpet Campus — Interior 12", category: "interior", image: "branchphotos/ameerpet/ameerpet-12.jpg", desc: "Interior view of the ThoughtFlows Ameerpet campus." }
         ],
         videos: [
           { title: "Ameerpet Campus Video Tour", duration: "02:05", poster: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80", desc: "Explore our Hyderabad flagship facility." }
@@ -173,9 +207,19 @@
         phone: "+91 90305 08844",
         tel: "+919030508844",
         avatar: "branches/branch-10.png",
+        banner: "branches/branch-10-banner.jpg",
         tagline: "East Hyderabad training facility with expert instructors in ICD-10, CPT, and HCPCS.",
         photos: [
-          { title: "Dilsukhnagar Classroom Arena", category: "studios", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80", desc: "Interactive smart learning with live medical chart reviews." }
+          { title: "Dilsukhnagar Campus — Interior 01", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-01.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." },
+          { title: "Dilsukhnagar Campus — Interior 02", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-02.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." },
+          { title: "Dilsukhnagar Campus — Interior 03", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-03.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." },
+          { title: "Dilsukhnagar Campus — Interior 04", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-04.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." },
+          { title: "Dilsukhnagar Campus — Interior 05", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-05.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." },
+          { title: "Dilsukhnagar Campus — Interior 06", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-06.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." },
+          { title: "Dilsukhnagar Campus — Interior 07", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-07.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." },
+          { title: "Dilsukhnagar Campus — Interior 08", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-08.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." },
+          { title: "Dilsukhnagar Campus — Interior 09", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-09.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." },
+          { title: "Dilsukhnagar Campus — Interior 10", category: "interior", image: "branchphotos/dilsukhnagar/dilsukhnagar-10.jpg", desc: "Interior view of the ThoughtFlows Dilsukhnagar campus." }
         ],
         videos: [
           { title: "Dilsukhnagar Campus Walkthrough", duration: "01:45", poster: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80", desc: "Watch the daily routine of our coding students in Dilsukhnagar." }
@@ -223,7 +267,17 @@
         avatar: "branches/branch-13.png",
         tagline: "Maharashtra flagship academy in Pune with top healthcare IT placement connections.",
         photos: [
-          { title: "Pune Tech Corridor Lab", category: "labs", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80", desc: "Ultra-modern learning spaces with high-speed fiber." }
+          { title: "Pune Campus — Interior 01", category: "interior", image: "branchphotos/pune/pune-01.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 02", category: "interior", image: "branchphotos/pune/pune-02.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 03", category: "interior", image: "branchphotos/pune/pune-03.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 04", category: "interior", image: "branchphotos/pune/pune-04.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 05", category: "interior", image: "branchphotos/pune/pune-05.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 06", category: "interior", image: "branchphotos/pune/pune-06.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 07", category: "interior", image: "branchphotos/pune/pune-07.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 08", category: "interior", image: "branchphotos/pune/pune-08.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 09", category: "interior", image: "branchphotos/pune/pune-09.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 10", category: "interior", image: "branchphotos/pune/pune-10.jpg", desc: "Interior view of the ThoughtFlows Pune campus." },
+          { title: "Pune Campus — Interior 11", category: "interior", image: "branchphotos/pune/pune-11.jpg", desc: "Interior view of the ThoughtFlows Pune campus." }
         ],
         videos: [
           { title: "Pune Campus 4K Video Tour", duration: "02:25", poster: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80", desc: "Explore our Pune center." }
@@ -425,7 +479,7 @@
       const avEl = document.getElementById("branchAvatar"); if (avEl) avEl.src = data.avatar;
       const bannerEl = document.getElementById("branchBanner");
       if (bannerEl) {
-        const nextSrc = (data.photos && data.photos[0] && data.photos[0].image) ? data.photos[0].image : data.avatar;
+        const nextSrc = data.banner ? data.banner : ((data.photos && data.photos[0] && data.photos[0].image) ? data.photos[0].image : data.avatar);
         if (bannerEl.getAttribute('src') !== nextSrc) {
           bannerEl.style.opacity = '0';
           const swap = new Image();
